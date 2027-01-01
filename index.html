@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沉钟镇</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Songti SC","STSong",serif;background:#0b0d10;color:#c8c2b6;min-height:100vh;display:flex;justify-content:center;padding:20px;line-height:1.9}
+#app{width:100%;max-width:720px;background:linear-gradient(180deg,#14181d,#0e1114);border:1px solid #2a3138;border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.8);padding:0 0 30px;position:relative;overflow:hidden}
+#hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid #232a31;font-size:12px;color:#7d8894;background:rgba(0,0,0,.25)}
+.hud-item{display:flex;align-items:center;gap:6px}
+.hud-btn{background:transparent;border:1px solid #2f3a44;color:#7d8894;font-family:inherit;font-size:11px;padding:3px 10px;cursor:pointer;border-radius:2px}
+.hud-right{margin-left:auto;display:flex;gap:8px}
+.san-bar{width:70px;height:5px;background:#232a31;border-radius:3px;overflow:hidden}
+.san-fill{height:100%;background:linear-gradient(90deg,#4a7a8c,#6fb3c9);transition:width .5s}
+.san-fill.low{background:linear-gradient(90deg,#8c4a4a,#c96f6f)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid #2f3a44;border-radius:2px;font-size:11px;color:#98a4b0;margin-right:4px}
+#scene{padding:34px 28px 10px}
+#scene-title{font-size:17px;font-weight:normal;color:#8fa3b5;letter-spacing:3px;margin-bottom:26px;padding-bottom:12px;border-bottom:1px solid #1e252b}
+#scene-text p{margin-bottom:18px;font-size:15.5px;color:#b9b3a7;text-align:justify}
+#scene-text p.em{color:#6e8b9e;font-style:italic}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#choices{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+button.choice{text-align:left;padding:14px 18px;background:rgba(40,52,62,.35);border:1px solid #2c3842;border-left:3px solid #3d5666;color:#b9b3a7;font-family:inherit;font-size:14.5px;cursor:pointer;border-radius:2px;line-height:1.6}
+button.choice:hover{background:rgba(60,80,96,.45);border-left-color:#6fb3c9;color:#e6e0d4;transform:translateX(4px)}
+#ending{padding:40px 28px 20px;display:none}
+#ending.show{display:block;animation:fadeUp .8s ease}
+.end-title{font-size:22px;color:#c9a86a;letter-spacing:6px;text-align:center;margin-bottom:30px}
+.end-text p{margin-bottom:18px;font-size:15.5px;color:#b9b3a7;text-align:justify}
+.end-stats{margin:30px 0;padding:16px 20px;border:1px solid #2a3138;border-radius:2px;font-size:12.5px;color:#7d8894;line-height:2}
+.end-stats b{color:#98a4b0;font-weight:normal}
+button.restart{display:block;margin:10px auto 0;padding:12px 40px;background:transparent;border:1px solid #3d5666;color:#8fa3b5;font-family:inherit;font-size:14px;letter-spacing:3px;cursor:pointer}
+#title-screen{position:fixed;inset:0;background:rgba(8,10,13,.96);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+#title-screen.hidden{display:none}
+.title-box{text-align:center;max-width:420px;width:100%}
+.title-box h1{font-size:32px;font-weight:normal;color:#c9a86a;letter-spacing:14px;margin-bottom:10px;padding-left:14px}
+.title-box .sub{font-size:12px;color:#66727e;letter-spacing:6px;margin-bottom:46px}
+.title-box button{display:block;width:220px;margin:0 auto 12px;padding:13px 0;background:transparent;border:1px solid #3d5666;color:#8fa3b5;font-family:inherit;font-size:14px;letter-spacing:4px;cursor:pointer}
+.title-box .save-info{margin-top:26px;font-size:11.5px;color:#5c6772;min-height:18px}
+</style>
+</head>
+<body>
+<div id="title-screen" class="hidden">
+  <div class="title-box">
+    <h1>沉钟镇</h1>
+    <div class="sub">互 动 小 说</div>
+    <button id="btn-continue">继 续 游 戏</button>
+    <button id="btn-new">新 游 戏</button>
+    <div class="save-info" id="save-info"></div>
+  </div>
+</div>
+<div id="app">
+  <div id="hud"></div>
+  <div id="scene">
+    <h2 id="scene-title"></h2>
+    <div id="scene-text"></div>
+    <div id="choices"></div>
+  </div>
+  <div id="ending"></div>
+</div>
+<script src="story1.js"></script>
+<script src="story2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
